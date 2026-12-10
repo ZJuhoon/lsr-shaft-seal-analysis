@@ -1,0 +1,6 @@
+FINISH
+/PREP7
+/PBC,TEMP,,1
+/PBF,HGEN,,1
+/TITLE,5 um radial gap - fixed wall velocity and 20 MPa / 15 mm driving gradient
+EPLOT

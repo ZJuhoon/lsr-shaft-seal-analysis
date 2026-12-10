@@ -1,0 +1,10 @@
+/SHOW,PNG
+PNGR,COLOR,2
+PNGR,COMP,ON,-1
+/GFILE,1400
+/INPUT,view_mesh,mac
+/INPUT,view_boundaries,mac
+/INPUT,view_velocity,mac
+/SHOW,CLOSE
+FINISH
+/EXIT,NOSAVE

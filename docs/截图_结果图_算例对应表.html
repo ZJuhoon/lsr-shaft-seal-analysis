@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三道 V 型填料 · ANSYS 截图与结果图对应表</title>
+<style>
+:root{color-scheme:light;--ink:#193047;--muted:#4b6375;--line:#ccdbe2;--teal:#006e70;--wash:#f2f7f8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 "Source Sans 3","Microsoft YaHei",sans-serif;background:#f6f9fa}
+main{max-width:1110px;margin:0 auto;background:#fff;padding:40px clamp(19px,5vw,57px)}
+h1,h2,h3{line-height:1.35}
+h1{font-size:2rem;margin:0 0 14px}
+h2{font-size:1.34rem;margin:35px 0 15px}
+h3{font-size:1.08rem;margin:0 0 8px}
+p{margin:0 0 10px}
+a{color:var(--teal);text-decoration-thickness:.075em;text-underline-offset:.14em}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-block:1px solid var(--line);padding:12px 0;margin:19px 0 0}
+table{width:100%;border-collapse:collapse;font-size:0.96rem}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:var(--wash)}
+code{font:0.9em "Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere}
+.entry{display:grid;grid-template-columns:minmax(210px,1fr) minmax(280px,1.35fr);gap:22px;border-top:1px solid var(--line);padding:17px 0}
+figure{margin:0}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:5px}
+.detail{color:var(--muted);font-size:.94rem}
+li{margin:.30em 0}
+@media(max-width:645px){.entry{grid-template-columns:1fr}table{font-size:.89rem}th,td{padding:7px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.entry{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<h1>ANSYS 截图、算例与结果图对应表</h1>
+<p>适用工况为三道 V 型填料、入口 20 MPa 的首漏与复封分析。R1 到 R3 从入口到出口排列。本页链接均使用交付包内的相对路径。</p>
+<nav><a href="#screens">3 张软件截图</a><a href="#charts">5 张结果图</a><a href="#trace">数值复查</a><a href="三道V型填料_几何首漏与碟簧复封_20261209.pdf">分析报告 PDF</a></nav>
+
+<h2 id="screens">3 张软件截图各自取自哪个算例</h2>
+
+<section class="entry">
+<figure><a href="../02_截图/20_ANSYS界面_22微米三道填料网格.jpg"><img src="../02_截图/20_ANSYS界面_22微米三道填料网格.jpg" alt="截图20，三道填料细网格"></a><figcaption>截图 20 · MAPDL 细网格</figcaption></figure>
+<div><h3>截图 20 · 22 µm 档的三道填料网格</h3>
+<p>原件为 <a href="../01_工程/三阶段求解_20261209/h22_nodal_fpp_fine/h22_nfpp_fine.rst">h22_nodal_fpp_fine</a>。<code>view_h22_mesh.mac</code> 读取第 4 载荷步后显示同一模型的网格，图中颜色用于区分材料区。模型有 49,815 个节点、17,649 个单元。</p>
+<p>该算例第 4 步提供<a href="#g1">图 1</a>的 22 µm 点，也提供<a href="#g5">图 5</a>在 22 µm 下的变形间隙。第 7 步提供<a href="#g3">图 3</a>的加力起点和<a href="#g4">图 4</a>的上半图。21.750 和 21.875 µm 的点须从各自结果文件取得。</p></div>
+</section>
+
+<section class="entry">
+<figure><a href="../02_截图/18_ANSYS界面_22微米_复封后R3接触压力.jpg"><img src="../02_截图/18_ANSYS界面_22微米_复封后R3接触压力.jpg" alt="截图18，复封后第三道接触压力"></a><figcaption>截图 18 · 第三道内唇的接触压力</figcaption></figure>
+<div><h3>截图 18 · 22 µm 档加到 230.241 N 后的 R3</h3>
+<p>原件为 <a href="../01_工程/三阶段求解_20261209/h22_reseal_230/h22_reseal_230.rst">h22_reseal_230</a>，第 8 载荷步最后子步，<code>TIME=7</code>。显示 R3 与轴的接触对 <code>REAL5</code>，变量 <code>CONT:PRES</code>，图示峰值约 0.236 MPa。</p>
+<p>与<a href="#g4">图 4 下半图</a>是同一状态。截图看哪里出现接触压力，结果图看那里缝隙是否闭合。该状态的 R3 整带加权压力为 0.0488 MPa，最大单元平均压力为 0.1809 MPa。190 N、200 N 分档的判定由各自加力算例得出。</p></div>
+</section>
+
+<section class="entry">
+<figure><a href="../02_截图/17_Fluent界面_23微米变形环隙静压.jpg"><img src="../02_截图/17_Fluent界面_23微米变形环隙静压.jpg" alt="截图17，23微米变形环隙的硅胶静压"></a><figcaption>截图 17 · Fluent 流体静压</figcaption></figure>
+<div><h3>截图 17 · 23 µm、4350 胶料、主轴静止</h3>
+<p>原件为 <a href="../01_工程/Fluent_变形环隙/wear23_4350_simple/result.cas.h5">wear23_4350_simple</a>，显示 <code>Static Pressure [Pa]</code>，最大色标约 20 MPa。网格间隙由 <code>h23_nodal_fpp</code> 第 4 步变形结果提取。</p>
+<p>同一 Fluent 工程的 <a href="../01_工程/Fluent_变形环隙/wear23_4350_simple/solve.trn">出口流量记录</a>给出<a href="#g5">图 5</a>中 4350 曲线的 23 µm 点。瓶颈约 1.134 µm，出口流量约 0.00685 µL/min。截图颜色表达静压，流量取求解器出口质量流率。</p></div>
+</section>
+
+<h2 id="charts">5 张结果图由哪些工程数据绘制</h2>
+<table>
+<thead><tr><th style="width:26%">结果图</th><th>具体工程、载荷步及取数</th><th style="width:31%">能够得到的结论</th></tr></thead>
+<tbody>
+<tr id="g1"><td><a href="../03_图表/首漏与碟簧复封/首漏附近的间隙与径向接触压力.png">图 1 · 首漏附近的间隙与径向接触压力</a></td><td><code>h21p75_nodal_fpp_fine</code>、<code>h21p875_nodal_fpp_fine</code>、<code>h22_nodal_fpp_fine</code> 各取第 4 步末（<code>TIME=3</code>，20 MPa）。通过 <code>hold_packing.csv</code> 与 <code>hold_shaft.csv</code> 重建变形间隙，按接触单元面积对内唇压力加权。截图 20 对应 22 µm 点的网格。</td><td>21.750 µm 未贯通，21.875 µm 已贯通。首个贯通档 R3 瓶颈 0.074 µm，三道接触比压为 0 MPa。</td></tr>
+<tr id="g2"><td><a href="../03_图表/首漏与碟簧复封/首个贯通磨损档_预紧力与R3复封.png">图 2 · 首个贯通磨损档的预紧力与 R3 复封</a></td><td><code>h21p875_hold_reseal</code> 第 4–11 步，按 <a href="../01_工程/三阶段求解_20261209/h21p875_hold_reseal/force_plan.csv">force_plan.csv</a> 映射各档力。第 4 步为 176.036 N，第 5 步为 190 N。取 R3 的间隙和整带压力。这个档位的直接数值证据在该工程的 .rst 和导出表中。</td><td>在 21.875 µm 档静止加力时，190 N 是首次验证复封的档位，即从初始力增加 13.964 N。</td></tr>
+<tr id="g3"><td><a href="../03_图表/首漏与碟簧复封/预紧力与第三道复封.png">图 3 · 22 µm 档的预紧力与第三道复封</a></td><td>起点取 <code>h22_nodal_fpp_fine</code> 第 7 步末。其余点来自 <code>h22_force_sweep</code> 第 8–16 步，按 <a href="../01_工程/三阶段求解_20261209/h22_force_sweep/force_plan.csv">force_plan.csv</a> 对应 190 至 230.241 N。截图 18 是同磨损、同总力的直接加到 230.241 N 的另一加载历程。</td><td>22 µm 档回退后，190 N 仍贯通，第 9 步的 200 N 恢复轴侧几何闭合。</td></tr>
+<tr id="g4"><td><a href="../03_图表/首漏与碟簧复封/22微米加力前后内唇间隙.png">图 4 · 22 µm 加力前后内唇间隙</a></td><td>上图取 <code>h22_nodal_fpp_fine</code> 第 7 步，使用 <code>return_*</code> 导出。下图取 <code>h22_reseal_230</code> 第 8 步，使用 <code>reseal_*</code> 导出。沿轴向拼出 R2/R3 的变形间隙。截图 18 与下图一一对应。</td><td>R2 加力后仍有间隙，R3 的部分轴向范围回到零间隙并出现接触压力，轴侧通路由第三道截断。</td></tr>
+<tr id="g5"><td><a href="../03_图表/首漏与碟簧复封/最窄径向间隙与硅胶静止外流量.png">图 5 · 最窄径向间隙与硅胶静止外流量</a></td><td>横轴取 21.875、22、23、24 µm 四档 MAPDL 第 4 步变形间隙。纵轴取相应的 <code>wear{磨损}_{胶料}_simple</code> 中 <code>solve.trn</code> 的 <code>external</code> 质量流率，再除以胶料密度并换算成 µL/min。共 8 个静止 Fluent 算例。截图 17 对应其中一个点。</td><td>缝隙增大时，两个胶料的静止漏量都明显增加。四个间隙依次约 0.074、0.195、1.134、2.092 µm。两条曲线对应不同胶料。</td></tr>
+</tbody>
+</table>
+
+<h2 id="trace">数值复查</h2>
+<ul>
+<li>MAPDL 用同名 .db 和 .rst 复查。将算例复制到 E 盘短英文工作路径，在 POST1 使用 <code>SET,4,LAST</code> 等命令查看指定载荷步。第 4–7 步对应静止满压、旋转进料、推进注射、旋转回退。各步的 <code>contact_lsN.csv</code> 含 <code>CONT:PRES</code> 和 <code>FPRS</code>，两列分别表示接触压力和流体渗透压力。</li>
+<li><a href="../04_结果/首漏与碟簧复封/首漏与加力分道接触.csv">首漏与加力分道接触</a>用 <code>case</code>、<code>label</code>、<code>ring</code> 定位曲线点；<a href="../04_结果/首漏与碟簧复封/变形通路Fluent静止流量.csv">静止流量</a>用 <code>solver_case</code> 定位对应 Fluent 工程。<a href="../04_结果/首漏与碟簧复封/轴向载荷与压盖反力.csv">轴向载荷与压盖反力</a>来自各载荷步的 <code>loads_lsN.csv</code>。</li>
+<li><a href="../04_结果/首漏与碟簧复封/旋转壁面Fluent流量.csv">旋转壁面流量</a>对应两档磨损、两种胶料的 <code>rotation_200rpm</code> 工程。其出口流量在各自的 <code>rotation_solve.trn</code>。进料壁面旋转算例另见该表。</li>
+<li>原报告第 2 页的复封后再运动对照来自 <code>h22_reseal_continuous</code> 第 9–11 步。补力保持 230.241 N，三阶段末均有 R3 接触。本轮复封判定基于轴侧几何通路，下游硅胶压力回施仍待收敛。</li>
+</ul>
+</main></body></html>
+

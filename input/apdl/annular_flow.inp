@@ -1,0 +1,3392 @@
+/BATCH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h5_r32,1
+/TITLE,LSR 4350 annular slit h = 5 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=32
+rad=2.2000000000000000e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=3.4351512153565000e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h5_r32,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h5_r64,1
+/TITLE,LSR 4350 annular slit h = 5 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.2000000000000000e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=3.4351512153565000e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h5_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/PREP7
+SAVE
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h5_r128,1
+/TITLE,LSR 4350 annular slit h = 5 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=128
+rad=2.2000000000000000e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=3.4351512153565000e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h5_r128,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h4p224_r64,1
+/TITLE,LSR 4350 annular slit h = 4.224 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.6041666666666665e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=2.9020157467331709e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h4p224_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h5p05_r64,1
+/TITLE,LSR 4370 annular slit h = 5.05 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.1782178217821779e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=3.1476824019621592e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h5p05_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h1_r64,1
+/TITLE,LSR 4350 annular slit h = 1 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.1000000000000000e+04
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=6.8703024307130012e-01
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h1_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h1_r64,1
+/TITLE,LSR 4370 annular slit h = 1 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.1000000000000000e+04
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=6.2330344593310083e-01
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h1_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h1p5_r64,1
+/TITLE,LSR 4350 annular slit h = 1.5 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=7.3333333333333330e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=1.0305453646069502e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h1p5_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h1p5_r64,1
+/TITLE,LSR 4370 annular slit h = 1.5 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=7.3333333333333330e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=9.3495516889965136e-01
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h1p5_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h2_r64,1
+/TITLE,LSR 4350 annular slit h = 2 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=5.5000000000000000e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=1.3740604861426002e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h2_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h2_r64,1
+/TITLE,LSR 4370 annular slit h = 2 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=5.5000000000000000e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=1.2466068918662017e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h2_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h3_r64,1
+/TITLE,LSR 4350 annular slit h = 3 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=3.6666666666666665e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=2.0610907292139005e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h3_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h3_r64,1
+/TITLE,LSR 4370 annular slit h = 3 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=3.6666666666666665e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=1.8699103377993027e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h3_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h4_r64,1
+/TITLE,LSR 4350 annular slit h = 4 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.7500000000000000e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=2.7481209722852005e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h4_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h4_r64,1
+/TITLE,LSR 4370 annular slit h = 4 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.7500000000000000e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=2.4932137837324033e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h4_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h4p25_r64,1
+/TITLE,LSR 4350 annular slit h = 4.25 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.5882352941176468e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=2.9198785330530255e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h4p25_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h4p25_r64,1
+/TITLE,LSR 4370 annular slit h = 4.25 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.5882352941176468e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=2.6490396452156784e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h4p25_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h4p5_r64,1
+/TITLE,LSR 4350 annular slit h = 4.5 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.4444444444444443e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=3.0916360938208505e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h4p5_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h4p5_r64,1
+/TITLE,LSR 4370 annular slit h = 4.5 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.4444444444444443e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=2.8048655066989538e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h4p5_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h4p75_r64,1
+/TITLE,LSR 4350 annular slit h = 4.75 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.3157894736842109e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=3.2633936545886750e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h4p75_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h4p75_r64,1
+/TITLE,LSR 4370 annular slit h = 4.75 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.3157894736842109e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=2.9606913681822289e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h4p75_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h5_r64,1
+/TITLE,LSR 4370 annular slit h = 5 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.2000000000000000e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=3.1165172296655044e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h5_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/PREP7
+SAVE
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h5p25_r64,1
+/TITLE,LSR 4350 annular slit h = 5.25 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.0952380952380954e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=3.6069087761243250e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h5p25_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h5p25_r64,1
+/TITLE,LSR 4370 annular slit h = 5.25 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=2.0952380952380954e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=3.2723430911487799e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h5p25_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h6_r64,1
+/TITLE,LSR 4350 annular slit h = 6 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.8333333333333333e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=4.1221814584278009e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h6_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h6_r64,1
+/TITLE,LSR 4370 annular slit h = 6 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.8333333333333333e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=3.7398206755986054e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h6_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h7_r64,1
+/TITLE,LSR 4350 annular slit h = 7 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.5714285714285713e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=4.8092117014991009e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h7_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h7_r64,1
+/TITLE,LSR 4370 annular slit h = 7 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.5714285714285713e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=4.3631241215317065e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h7_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h8_r64,1
+/TITLE,LSR 4350 annular slit h = 8 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.3750000000000000e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=5.4962419445704009e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h8_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h8_r64,1
+/TITLE,LSR 4370 annular slit h = 8 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.3750000000000000e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=4.9864275674648066e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h8_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h10_r64,1
+/TITLE,LSR 4350 annular slit h = 10 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.1000000000000000e+03
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=6.8703024307130001e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h10_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h10_r64,1
+/TITLE,LSR 4370 annular slit h = 10 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=1.1000000000000000e+03
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=6.2330344593310087e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h10_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h12_r64,1
+/TITLE,LSR 4350 annular slit h = 12 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=9.1666666666666663e+02
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=8.2443629168556019e+00
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h12_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h12_r64,1
+/TITLE,LSR 4370 annular slit h = 12 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=9.1666666666666663e+02
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=7.4796413511972109e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h12_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4350_h15_r64,1
+/TITLE,LSR 4350 annular slit h = 15 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=7.3333333333333337e+02
+dx=1/nr
+etaMin=4.1210059449316267e-10
+shearFac=1.0305453646069500e+01
+carShape=0.39
+carExp=-1.6666666666666667e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4350_h15_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/CLEAR,NOSTART
+/FILNAME,LSR4370_h15_r64,1
+/TITLE,LSR 4370 annular slit h = 15 micrometre   |   Axial velocity analogue
+/PREP7
+ET,1,55
+KEYOPT,1,3,1
+TYPE,1
+nr=64
+rad=7.3333333333333337e+02
+dx=1/nr
+etaMin=5.2816183369405231e-11
+shearFac=9.3495516889965131e+00
+carShape=0.28
+carExp=-2.6071428571428568e+00
+*DIM,visc,ARRAY,nr
+*DIM,etaNext,ARRAY,nr
+*DIM,v0,ARRAY,nr+1
+*DIM,v1,ARRAY,nr+1
+*DO,k,1,nr+1
+  rr=rad+(k-1)*dx
+  N,k,rr,0,0
+  N,k+nr+1,rr,12*dx,0
+*ENDDO
+*DO,k,1,nr
+  visc(k)=1
+  MP,KXX,k,visc(k)
+  MAT,k
+  E,k,k+1,k+nr+2,k+nr+1
+*ENDDO
+D,1,TEMP,0
+D,nr+1,TEMP,0
+D,nr+2,TEMP,0
+D,2*(nr+1),TEMP,0
+BFE,ALL,HGEN,1,1,1,1,1
+iterDone=0
+maxChange=1
+velChange=1
+FINISH
+*DO,it,1,180
+  /SOLU
+  ANTYPE,STATIC,NEW
+  EQSLV,SPARSE
+  OUTRES,ALL,LAST
+  /NOPR
+  SOLVE
+  FINISH
+  /POST1
+  SET,LAST
+  *DO,k,1,nr+1
+    *GET,v1(k),NODE,k,TEMP
+  *ENDDO
+  FINISH
+  /PREP7
+  velChange=0
+  maxChange=0
+  *DO,k,1,nr+1
+    vDiff=ABS(v1(k)-v0(k))
+    velChange=MAX(velChange,vDiff)
+    v0(k)=v1(k)
+  *ENDDO
+  *DO,k,1,nr
+    rate=ABS(v1(k+1)-v1(k))/dx
+    newEta=etaMin+(1-etaMin)*(1+(shearFac*rate)**carShape)**carExp
+    relDiff=ABS(newEta/visc(k)-1)
+    maxChange=MAX(maxChange,relDiff)
+    etaNext(k)=newEta
+  *ENDDO
+  iterDone=it
+  *IF,maxChange,LT,2.0E-8,THEN
+    FINISH
+    *EXIT
+  *ENDIF
+  *DO,k,1,nr
+    visc(k)=etaNext(k)
+    MP,KXX,k,visc(k)
+  *ENDDO
+  FINISH
+*ENDDO
+/GOPR
+/POST1
+SET,LAST
+*CFOPEN,LSR4370_h15_r64,csv
+*VWRITE,nr,iterDone,maxChange,velChange
+(F6.0,',',F6.0,',',E18.10,',',E18.10)
+*DO,k,1,nr+1
+  rr=(k-1)*dx
+  n2=k+nr+1
+  *GET,upper,NODE,n2,TEMP
+  *VLEN,1
+  *VWRITE,k,rr,v1(k),upper
+  (F6.0,',',E18.10,',',E18.10,',',E18.10)
+*ENDDO
+*CFCLOS
+FINISH
+/EXIT,NOSAVE

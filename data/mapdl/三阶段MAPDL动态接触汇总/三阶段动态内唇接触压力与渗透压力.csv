@@ -1,0 +1,61 @@
+﻿case,wear_all_lips_um,phase,ring,contact_elements,closed_stat_ge_2,closure_ratio,area_weighted_pn_MPa_open_zero,peak_element_pn_MPa,axisymmetric_normal_force_N,max_fprs35_MPa,max_fprs36_MPa,method
+h30_nofpp,30,20 MPa静止,1,29,1,0.034482758620689655,0.5627618719999988,16.3214,194.65333876379952,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,20 MPa静止,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,20 MPa静止,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,旋转进料,1,29,1,0.034482758620689655,0.6025448959999987,17.4752,208.41386312235161,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,旋转进料,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,旋转进料,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,轴向注射,1,29,1,0.034482758620689655,0.5565278879999987,16.1406,192.49707008289622,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,轴向注射,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,轴向注射,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,旋转回退,1,29,1,0.034482758620689655,0.6163162079999988,17.8746,213.17721329465678,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,旋转回退,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h30_nofpp,30,旋转回退,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,20 MPa静止,1,29,1,0.034482758620689655,0.4629767519999988,13.4274,160.2841767878399,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,20 MPa静止,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,20 MPa静止,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,旋转进料,1,29,1,0.034482758620689655,0.5122969439999987,14.8578,177.35900039310422,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,旋转进料,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,旋转进料,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,轴向注射,1,29,1,0.034482758620689655,0.4730966319999988,13.7209,163.78771476892567,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,轴向注射,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,轴向注射,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,旋转回退,1,29,1,0.034482758620689655,0.5335400719999986,15.4739,184.71344587912446,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,旋转回退,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h40_nofpp,40,旋转回退,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,20 MPa静止,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,20 MPa静止,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,20 MPa静止,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,旋转进料,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,旋转进料,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,旋转进料,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,轴向注射,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,轴向注射,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,轴向注射,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,旋转回退,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,旋转回退,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h60_nofpp,60,旋转回退,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,20 MPa静止,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,20 MPa静止,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,20 MPa静止,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,旋转进料,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,旋转进料,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,旋转进料,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,轴向注射,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,轴向注射,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,轴向注射,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,旋转回退,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,旋转回退,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h90_nofpp,90,旋转回退,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,20 MPa静止,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,20 MPa静止,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,20 MPa静止,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,旋转进料,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,旋转进料,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,旋转进料,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,轴向注射,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,轴向注射,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,轴向注射,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,旋转回退,1,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,旋转回退,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
+h145_nofpp,145,旋转回退,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area

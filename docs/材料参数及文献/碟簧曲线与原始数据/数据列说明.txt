@@ -1,0 +1,7 @@
+﻿加载曲线CSV：
+friction_mu：钢件摩擦系数；ideal_coaxial_control：是否为理想同轴对照；compression_mm：上下垫圈相对压缩量，mm；single_stack_force_N：单组轴向力，N；equal_four_stack_force_N：四组相同压缩量时的合力，N；disc_VM_MPa：碟簧最大等效应力，MPa。
+
+回弹查询CSV：
+rebound_travel_mm：从初始0.20 mm预压位置释放的行程，mm；remaining_compression_mm：剩余压缩量，mm；single_stack_remaining_force_N：单组剩余弹力，N；equal_four_stacks_remaining_force_N：四组合力，N；method：由独立核对的回弹原始点分段线性插值。
+
+如果要自行查曲线，可在两个已计算点之间插值；没有计算依据的范围不要直接延长曲线。

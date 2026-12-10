@@ -1,0 +1,52 @@
+﻿# ---- build / solver artifacts (never commit) ----
+*.db
+*.rst
+*.rdb
+*.r001
+*.r002
+*.full
+*.esav
+*.osav
+*.ldhi
+*.mechdb
+*.DSP*
+*.h5
+*.msh
+*.trn
+*.cas
+*.dat
+*.out
+build/
+Debug/
+Release/
+*.o
+*.obj
+*.exe
+
+# ---- CAD / commercial binaries ----
+*.STEP
+*.step
+*.stp
+*.SLDPRT
+*.SLDASM
+*.prt
+*.sldprt
+
+# ---- python / env ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---- office temp ----
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- local secrets ----
+.env
+*.pem
+*.key

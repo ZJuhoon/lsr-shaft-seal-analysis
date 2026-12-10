@@ -1,0 +1,25 @@
+﻿wear_each_lip_um,phase,real,seal,contact_elements,closed_elements_stat_ge_2,contact_ratio,whole_band_area_weighted_pn_MPa_open_as_zero,peak_element_pn_MPa,axisymmetric_integral_normal_force_N,min_contact_gap_reported_mm,max_contact_gap_reported_mm,max_FPRS_NMISC35_36_MPa,note
+0,20 MPa静止,3,R1,29,29,1.0,6.864272969999997,17.3322,2367.8094989196125,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,20 MPa静止,4,R2,29,29,1.0,4.978949449999998,10.2115,1717.473045415701,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,20 MPa静止,5,R3,29,28,0.9655172413793104,3.6420054959999995,5.2902,1256.2984086202841,-0.00021,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,旋转进料,3,R1,29,29,1.0,4.8833349279999965,19.4135,1684.491115003592,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,旋转进料,4,R2,29,29,1.0,3.93204889,9.0169,1356.3479705205139,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,旋转进料,5,R3,29,28,0.9655172413793104,3.2468274259999994,4.6142,1119.9829689517012,-6e-05,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,轴向注射,3,R1,29,29,1.0,5.856008877999998,17.1412,2020.0119528588596,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,轴向注射,4,R2,29,29,1.0,4.292464065999999,10.013,1480.6720585947069,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,轴向注射,5,R3,29,27,0.9310344827586207,3.511737883999999,6.0184,1211.3630031602686,-0.00031,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,旋转回退,3,R1,29,29,1.0,4.322557499999997,20.2771,1491.0526945617971,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,旋转回退,4,R2,29,29,1.0,3.6267081699999992,8.606,1251.0216438457524,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+0,旋转回退,5,R3,29,28,0.9655172413793104,3.120020787999999,4.449,1076.2414156517802,-1e-05,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,20 MPa静止,3,R1,29,1,0.034482758620689655,0.5627618719999988,16.3214,194.65333876379952,-0.00897,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,20 MPa静止,4,R2,29,0,0.0,0.0,0.0,0.0,-0.00812,-0.00532,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,20 MPa静止,5,R3,29,0,0.0,0.0,0.0,0.0,-0.00773,-0.0052,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,旋转进料,3,R1,29,1,0.034482758620689655,0.6025448959999987,17.4752,208.41386312235161,-0.00935,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,旋转进料,4,R2,29,0,0.0,0.0,0.0,0.0,-0.00818,-0.00513,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,旋转进料,5,R3,29,0,0.0,0.0,0.0,0.0,-0.00773,-0.00531,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,轴向注射,3,R1,29,1,0.034482758620689655,0.5565278879999987,16.1406,192.49707008289622,-0.00924,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,轴向注射,4,R2,29,0,0.0,0.0,0.0,0.0,-0.00818,-0.00536,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,轴向注射,5,R3,29,0,0.0,0.0,0.0,0.0,-0.00773,-0.00537,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,旋转回退,3,R1,29,1,0.034482758620689655,0.6163162079999988,17.8746,213.17721329465678,-0.00946,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,旋转回退,4,R2,29,0,0.0,0.0,0.0,0.0,-0.00823,-0.0048,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
+30,旋转回退,5,R3,29,0,0.0,0.0,0.0,0.0,-0.00773,-0.00536,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
