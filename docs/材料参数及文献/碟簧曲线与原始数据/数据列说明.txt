@@ -1,4 +1,4 @@
-﻿加载曲线CSV：
+加载曲线CSV：
 friction_mu：钢件摩擦系数；ideal_coaxial_control：是否为理想同轴对照；compression_mm：上下垫圈相对压缩量，mm；single_stack_force_N：单组轴向力，N；equal_four_stack_force_N：四组相同压缩量时的合力，N；disc_VM_MPa：碟簧最大等效应力，MPa。
 
 回弹查询CSV：

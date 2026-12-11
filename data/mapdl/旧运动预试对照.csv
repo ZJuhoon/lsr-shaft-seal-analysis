@@ -1,4 +1,4 @@
-﻿wear_um,state,ring,elements,with_positive_pressure,gap_min_um,gap_element,gap_z_mm,peak_element_mean_pn_mpa,peak_element,band_mean_pn_mpa,normal_load_integral_N,geometry_link
+wear_um,state,ring,elements,with_positive_pressure,gap_min_um,gap_element,gap_z_mm,peak_element_mean_pn_mpa,peak_element,band_mean_pn_mpa,normal_load_integral_N,geometry_link
 27,pilot_hold,1,29,2,-0.42517779795053895,28905,-18.340202055,16.20578,28905,0.5951323555372906,205.79385440817452,False
 27,pilot_hold,2,29,0,2.517866555209025,29200,-13.35738603843,0.0,29200,0.0,0.0,True
 27,pilot_hold,3,29,0,2.7105790532520047,29495,-8.360887460199999,0.0,29495,0.0,0.0,True

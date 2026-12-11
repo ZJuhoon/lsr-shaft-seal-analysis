@@ -1,4 +1,4 @@
-﻿wear_per_lip_um,grade,gap_min_um,outward_static_fluent_ul_min,mass_flow_balance_relative,inlet_mass_flow_kg_s,outlet_mass_flow_kg_s,solver_case
+wear_per_lip_um,grade,gap_min_um,outward_static_fluent_ul_min,mass_flow_balance_relative,inlet_mass_flow_kg_s,outlet_mass_flow_kg_s,solver_case
 21.875,4350,0.07366072127271768,3.5862528214285713e-06,2.539459238475058e-07,6.6943369e-14,-6.6943386e-14,wear21p875_4350_simple
 21.875,4370,0.07366072127271768,1.1026295263157893e-06,0.0,2.0949961e-14,-2.0949961e-14,wear21p875_4370_simple
 22,4350,0.19490529412639648,4.1868220714285715e-05,0.0,7.8154012e-13,-7.8154012e-13,wear22_4350_simple

@@ -1,4 +1,4 @@
-﻿case,wear_um,phase,ring,element,zmid_mm,gap_min_um,contact_pressure_MPa,contact_status,area_mm2,normal_force_N,clearance_ge_2um
+case,wear_um,phase,ring,element,zmid_mm,gap_min_um,contact_pressure_MPa,contact_status,area_mm2,normal_force_N,clearance_ge_2um
 h00_fpp,0,20 MPa静止,1,13542,-18.36833048,-0.5413374353155775,17.33225,2.0,11.894719557072964,206.16225304307787,False
 h00_fpp,0,20 MPa静止,1,13543,-18.19622196,-0.26187517806874894,7.13243,2.0,11.894720246966768,84.83825953107319,False
 h00_fpp,0,20 MPa静止,1,13544,-18.02396312,-0.2293459435889607,8.20728,2.0,11.894719557072964,97.6232939263738,False

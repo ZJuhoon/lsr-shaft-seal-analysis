@@ -1,4 +1,4 @@
-﻿grade,phase,uniform_gap_um,signed_flow_ul_min,positive_outward_flow_ul_min,max_shear_s_1,inner_wall_shear_kPa
+grade,phase,uniform_gap_um,signed_flow_ul_min,positive_outward_flow_ul_min,max_shear_s_1,inner_wall_shear_kPa
 4350,hold,0.2,2.6196425584727294e-06,2.6196425584727294e-06,0.10162260799458403,0.13333333333333336
 4350,feed,0.2,0.015396876698631932,0.015396876698631932,1151917.604828875,275.7782607662155
 4350,injection,0.2,-41.44364328048398,0,500917.26133279735,205.53428002767424

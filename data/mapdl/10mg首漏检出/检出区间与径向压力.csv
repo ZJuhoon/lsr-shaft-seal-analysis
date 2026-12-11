@@ -1,3 +1,3 @@
-﻿grade,lower_wear_um,upper_wear_um,lower_dose_mg,upper_dose_mg,interpolated_wear_um,interp_gap_um,R1_contact_MPa,R2_contact_MPa,R3_contact_MPa
+grade,lower_wear_um,upper_wear_um,lower_dose_mg,upper_dose_mg,interpolated_wear_um,interp_gap_um,R1_contact_MPa,R2_contact_MPa,R3_contact_MPa
 4350,21.925,21.965,6.3848062599999995,10.4898143,21.961147334637275,0.1549858061983007,0.0,0.0,0.0
 4370,21.875,21.925,5.015259690000001,11.0794194,21.91853370811043,0.11311443055245793,0.0,0.0,0.0

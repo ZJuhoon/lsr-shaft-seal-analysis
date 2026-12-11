@@ -1,4 +1,4 @@
-﻿grade,phase,shutoff_differential_mpa,flow_at_equal_end_pressures_ml_s,time_to_meter_38_cm3_at_equal_pressure_s
+grade,phase,shutoff_differential_mpa,flow_at_equal_end_pressures_ml_s,time_to_meter_38_cm3_at_equal_pressure_s
 4350,feed,8.418045374201029,5.695694220825829,6.671706472769585
 4350,injection,2.523226474659168,0.8653588941110185,
 4350,return,6.583252797936439,4.1610723510026375,

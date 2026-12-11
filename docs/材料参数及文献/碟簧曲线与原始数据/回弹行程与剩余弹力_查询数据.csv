@@ -1,4 +1,4 @@
-﻿rebound_travel_mm,remaining_compression_mm,single_stack_remaining_force_N,equal_four_stacks_remaining_force_N,method
+rebound_travel_mm,remaining_compression_mm,single_stack_remaining_force_N,equal_four_stacks_remaining_force_N,method
 0,0.2,57.788451595473,231.153806381892,piecewise linear interpolation of independently checked unloading results
 0.02,0.18000000000000002,52.259650186399085,209.03860074559634,piecewise linear interpolation of independently checked unloading results
 0.05,0.15000000000000002,43.86101580282331,175.44406321129324,piecewise linear interpolation of independently checked unloading results

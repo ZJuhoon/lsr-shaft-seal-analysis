@@ -1,4 +1,4 @@
-﻿job,interference_um,axial_force_N,gland_pressure_MPa,seat_command_mm,wear_um,state,ring,elements,with_positive_pressure,gap_min_um,gap_element,gap_z_mm,peak_element_mean_pn_mpa,peak_element,band_mean_pn_mpa,normal_load_integral_N,geometry_link
+job,interference_um,axial_force_N,gland_pressure_MPa,seat_command_mm,wear_um,state,ring,elements,with_positive_pressure,gap_min_um,gap_element,gap_z_mm,peak_element_mean_pn_mpa,peak_element,band_mean_pn_mpa,normal_load_integral_N,geometry_link
 i100_f176p036_s0p15_ramp,100.0,176.03634283,0.45116029187140133,0.15,0.0,initial,1,29,28,-1.9473917766532622,13446,-13.59011013,60.50144,13420,30.843434842646896,10561.828406131719,False
 i100_f176p036_s0p15_ramp,100.0,176.03634283,0.45116029187140133,0.15,0.0,initial,2,29,29,-3.102488585682295,13689,-8.56920228,30.98965,13689,18.880269656642792,6465.238693170262,False
 i100_f176p036_s0p15_ramp,100.0,176.03634283,0.45116029187140133,0.15,0.0,initial,3,29,28,-3.385659376123229,13932,-3.49910699,16.31455,13924,12.731045862287758,4359.537856729098,False

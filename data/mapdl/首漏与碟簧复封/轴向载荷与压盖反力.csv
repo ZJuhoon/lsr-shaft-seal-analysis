@@ -1,4 +1,4 @@
-﻿case,state,nominal_preload_N,applied_preload_N,reaction_R10_R11_N,reaction_minus_nominal_N,gland_mean_UY_mm
+case,state,nominal_preload_N,applied_preload_N,reaction_R10_R11_N,reaction_minus_nominal_N,gland_mean_UY_mm
 h21p75_nodal_fpp_fine,静止满压,176.03634283,176.0366,176.03679,0.00044717000000105145,-0.06654241
 h21p75_nodal_fpp_fine,旋转进料,176.03634283,176.0366,176.03656999999998,0.00022716999998806386,-0.06501614
 h21p75_nodal_fpp_fine,推进注射,176.03634283,176.0366,176.03659,0.00024716999999441214,-0.06569037

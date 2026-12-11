@@ -1,4 +1,4 @@
-﻿wear_um,phase,grade,signed_full_film_ul_min,min_absolute_MPa,max_absolute_MPa,shear_max_per_s,valid_pressure,stage_dose_mg_per_1000
+wear_um,phase,grade,signed_full_film_ul_min,min_absolute_MPa,max_absolute_MPa,shear_max_per_s,valid_pressure,stage_dose_mg_per_1000
 21.875,hold,4350,3.5505085414334095e-06,0.10132499999999255,20.101325,1.105903002169708,True,0.0
 21.875,hold,4370,1.0669682259306878e-06,0.10132499999999255,20.101325,0.36343235376678285,True,0.0
 21.875,feed,4350,0.021740712805993285,0.1013250000000298,20.101325,3120827.843224473,True,2.840786473316456

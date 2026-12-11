@@ -1,4 +1,4 @@
-﻿wear_um,state,ring,elements,with_positive_pressure,gap_min_um,gap_element,gap_z_mm,peak_element_mean_pn_mpa,peak_element,band_mean_pn_mpa,normal_load_integral_N,geometry_link
+wear_um,state,ring,elements,with_positive_pressure,gap_min_um,gap_element,gap_z_mm,peak_element_mean_pn_mpa,peak_element,band_mean_pn_mpa,normal_load_integral_N,geometry_link
 0,stationary_reference,1,29,29,-0.5384728447046991,13421,-18.368593999999998,17.324,13421,7.003276228399998,2415.758238292122,False
 0,stationary_reference,2,29,29,-0.8759042675752227,13570,-8.547656,10.253,13570,5.009413942799999,1727.981676955685,False
 0,stationary_reference,3,29,28,-0.7759864960004137,13692,-3.536767,5.349,13692,3.6555516193999993,1260.9711015333187,False

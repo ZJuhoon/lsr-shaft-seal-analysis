@@ -1,4 +1,4 @@
-﻿phase,axial_velocity_mm_s,rotation_rpm,duration_s,axial_displacement_mm,turns,circumferential_slip_m,sliding_m
+phase,axial_velocity_mm_s,rotation_rpm,duration_s,axial_displacement_mm,turns,circumferential_slip_m,sliding_m
 feed,0.0,200.0,7.0,0.0,23.333333333333332,1.61268422884276,1.61268422884276
 injection,-100.0,0.0,0.9996508822300866,-99.96508822300866,0.0,0.0,0.09996508822300866
 return,100.0,200.0,0.9996508822300866,99.96508822300866,3.332169607433622,0.23030303030303031,0.251062750383629

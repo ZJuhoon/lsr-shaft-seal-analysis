@@ -1,4 +1,4 @@
-﻿wear_each_lip_um,phase,real,seal,contact_elements,closed_elements_stat_ge_2,contact_ratio,whole_band_area_weighted_pn_MPa_open_as_zero,peak_element_pn_MPa,axisymmetric_integral_normal_force_N,min_contact_gap_reported_mm,max_contact_gap_reported_mm,max_FPRS_NMISC35_36_MPa,note
+wear_each_lip_um,phase,real,seal,contact_elements,closed_elements_stat_ge_2,contact_ratio,whole_band_area_weighted_pn_MPa_open_as_zero,peak_element_pn_MPa,axisymmetric_integral_normal_force_N,min_contact_gap_reported_mm,max_contact_gap_reported_mm,max_FPRS_NMISC35_36_MPa,note
 0,20 MPa静止,3,R1,29,29,1.0,6.864272969999997,17.3322,2367.8094989196125,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
 0,20 MPa静止,4,R2,29,29,1.0,4.978949449999998,10.2115,1717.473045415701,0.0,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.
 0,20 MPa静止,5,R3,29,28,0.9655172413793104,3.6420054959999995,5.2902,1256.2984086202841,-0.00021,0.0,0.0,Pressure integration uses 2*pi*r*dz from contact-element line segments.

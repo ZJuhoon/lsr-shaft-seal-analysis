@@ -1,4 +1,4 @@
-﻿metering_rate_cm3_s,stroke_mm,assumed_axial_speed_mm_s,assumed_feed_return_rpm,feed_s,total_movement_duration_s,sliding_m_per_cycle
+metering_rate_cm3_s,stroke_mm,assumed_axial_speed_mm_s,assumed_feed_return_rpm,feed_s,total_movement_duration_s,sliding_m_per_cycle
 2.5,99.96508822300866,50.0,100.0,15.2,19.198603528920348,2.101942144207349
 2.5,99.96508822300866,50.0,200.0,15.2,19.198603528920348,4.073122631201876
 2.5,99.96508822300866,100.0,100.0,15.2,17.19930176446017,2.003368378032821

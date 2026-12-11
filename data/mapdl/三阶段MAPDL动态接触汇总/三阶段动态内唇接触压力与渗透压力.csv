@@ -1,4 +1,4 @@
-﻿case,wear_all_lips_um,phase,ring,contact_elements,closed_stat_ge_2,closure_ratio,area_weighted_pn_MPa_open_zero,peak_element_pn_MPa,axisymmetric_normal_force_N,max_fprs35_MPa,max_fprs36_MPa,method
+case,wear_all_lips_um,phase,ring,contact_elements,closed_stat_ge_2,closure_ratio,area_weighted_pn_MPa_open_zero,peak_element_pn_MPa,axisymmetric_normal_force_N,max_fprs35_MPa,max_fprs36_MPa,method
 h30_nofpp,30,20 MPa静止,1,29,1,0.034482758620689655,0.5627618719999988,16.3214,194.65333876379952,0.0,0.0,2*pi*r*|dz| contact line area
 h30_nofpp,30,20 MPa静止,2,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area
 h30_nofpp,30,20 MPa静止,3,29,0,0.0,0.0,0,0.0,0.0,0.0,2*pi*r*|dz| contact line area

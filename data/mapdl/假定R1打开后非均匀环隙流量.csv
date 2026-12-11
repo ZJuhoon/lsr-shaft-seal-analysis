@@ -1,4 +1,4 @@
-﻿grade,phase,assumed_R1_minimum_opening_um,evaluated_minimum_gap_um,nominal_contact_wear_um,signed_flow_ul_min,p_min_mpa,p_max_mpa,invalid_flooded_p_below_vacuum,max_shear_s_1
+grade,phase,assumed_R1_minimum_opening_um,evaluated_minimum_gap_um,nominal_contact_wear_um,signed_flow_ul_min,p_min_mpa,p_max_mpa,invalid_flooded_p_below_vacuum,max_shear_s_1
 4350,hold,0.5,0.5,30,0.04295797859022685,1.862645149230957e-14,20.0,False,361.9282226430053
 4350,feed,0.5,0.5,30,6.586936778455553,1.4901161193847656e-14,20.0,False,464228.6175539075
 4350,injection,0.5,0.5,30,-268.0372262588226,-1.5646219253540038e-13,328.4595789427353,False,2029391.7732475372

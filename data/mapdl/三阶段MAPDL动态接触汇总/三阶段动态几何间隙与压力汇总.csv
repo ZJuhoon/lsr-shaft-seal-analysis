@@ -1,4 +1,4 @@
-﻿case,wear_um,state,ring,elements,with_positive_pressure,gap_min_um,gap_element,gap_z_mm,peak_element_mean_pn_mpa,peak_element,band_mean_pn_mpa,normal_load_integral_N,geometry_link
+case,wear_um,state,ring,elements,with_positive_pressure,gap_min_um,gap_element,gap_z_mm,peak_element_mean_pn_mpa,peak_element,band_mean_pn_mpa,normal_load_integral_N,geometry_link
 h00_fpp,0,20 MPa静止,1,29,29,-0.5413374353155775,13542,-18.36833048,17.33225,13542,6.8642906819514815,2367.8156086018957,False
 h00_fpp,0,20 MPa静止,2,29,29,-0.8698229627999154,13812,-8.54721125,10.21149,13812,4.978962068148203,1717.4773980064697,False
 h00_fpp,0,20 MPa静止,3,29,28,-0.7683109875920024,14055,-3.5363101699999997,5.29016,14055,3.642003103101241,1256.2975831973386,False

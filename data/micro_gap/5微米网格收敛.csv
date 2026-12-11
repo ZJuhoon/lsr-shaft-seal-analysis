@@ -1,4 +1,4 @@
-﻿grade,radial_gap_um,radial_elements,iterations,max_viscosity_change_frac,volume_m3_s,volume_uL_min,mass_mg_min,maximum_velocity_um_s,wall_shear_rate_reference_s_1,axial_flux_difference_frac,reference_planar_uL_min,relative_difference_pct
+grade,radial_gap_um,radial_elements,iterations,max_viscosity_change_frac,volume_m3_s,volume_uL_min,mass_mg_min,maximum_velocity_um_s,wall_shear_rate_reference_s_1,axial_flux_difference_frac,reference_planar_uL_min,relative_difference_pct
 4350,5,32,26,1.505279645e-08,3.185280622851055e-12,0.1911168373710633,0.2140508578555909,12.568471860943951,14.309945963019757,0.0,0.1914312087413713,-0.16422158767890327
 4350,5,64,26,1.629275159e-08,3.189754095702816e-12,0.19138524574216895,0.21435147523122922,12.576449786409846,14.309945963019757,0.0,0.1914312087413713,-0.024010191182799456
 4350,5,128,26,1.6939668e-08,3.1908724617863644e-12,0.19145234770718186,0.21442662943204369,12.57845522175354,14.309945963019757,0.0,0.1914312087413713,0.011042591200016716

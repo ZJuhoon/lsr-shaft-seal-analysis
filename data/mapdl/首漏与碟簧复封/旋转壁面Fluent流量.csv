@@ -1,4 +1,4 @@
-﻿wear_per_lip_um,grade,wall_rpm,wall_axial_velocity_m_s,wall_circumferential_velocity_m_s,outward_fluent_ul_min,nominal_pressure_difference_MPa,inlet_mass_flow_kg_s,outlet_mass_flow_kg_s,mass_flow_balance_relative
+wear_per_lip_um,grade,wall_rpm,wall_axial_velocity_m_s,wall_circumferential_velocity_m_s,outward_fluent_ul_min,nominal_pressure_difference_MPa,inlet_mass_flow_kg_s,outlet_mass_flow_kg_s,mass_flow_balance_relative
 21.875,4350,200,0.0,0.23038346,0.021345823928571428,20,3.9845538e-10,-3.9845538e-10,1.7957006377978885e-09
 21.875,4370,200,0.0,0.23038346,0.037708719473684205,20,7.1646567e-10,-7.1646567e-10,1.2270596161292697e-08
 22,4350,200,0.0,0.23038346,0.11565133928571429,20,2.158825e-09,-2.158825e-09,3.8529093372552196e-08

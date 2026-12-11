@@ -1,4 +1,4 @@
-﻿# ---- build / solver artifacts (never commit) ----
+# ---- build / solver artifacts (never commit) ----
 *.db
 *.rst
 *.rdb
